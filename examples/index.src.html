@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lgjt designgrund – exempel</title>
+<meta name="claude:search" content="Exempelsida för designtemat lgjt.css: färger, typografi, knappar, formulär, statusmärken, tabell och kort i ljust och mörkt läge. En komponentkatalog för Tailwind med påhittad exempeldata.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body>
+<nav class="nav">
+  <strong class="text-fg">lgjt<span class="text-accent">.</span>ui</strong>
+  <a href="#oversikt" aria-current="page">/översikt</a><a href="#komponenter">/komponenter</a><a href="#formular">/formulär</a>
+  <button id="theme" type="button" class="btn ml-auto">byt tema</button>
+</nav>
+<main class="mx-auto max-w-3xl space-y-10 px-4 py-8">
+  <section id="oversikt" class="space-y-4">
+    <h1>Serveröversikt</h1>
+    <p class="text-muted">Exempeldata – så här kan en dashboard se ut.</p>
+    <div class="grid gap-3 sm:grid-cols-3">
+      <div class="card"><div class="label">cpu</div><div class="font-mono text-2xl">23 %</div><span class="badge badge-ok">✓ ok</span></div>
+      <div class="card"><div class="label">disk</div><div class="font-mono text-2xl">87 %</div><span class="badge badge-warn">▲ varning</span></div>
+      <div class="card"><div class="label">backup</div><div class="font-mono text-2xl">misslyckad</div><span class="badge badge-danger">✕ fel</span></div>
+    </div>
+    <div class="card overflow-x-auto p-0">
+      <table class="table">
+        <thead><tr><th>tjänst</th><th>status</th><th>upptid</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono">nginx</td><td><span class="badge badge-ok">✓ ok</span></td><td class="font-mono text-muted">14 d</td></tr>
+          <tr><td class="font-mono">pihole</td><td><span class="badge badge-info">↻ uppdaterar</span></td><td class="font-mono text-muted">2 d</td></tr>
+          <tr><td class="font-mono">minecraft</td><td><span class="badge badge-danger">✕ nere</span></td><td class="font-mono text-muted">–</td></tr>
+          <tr><td class="font-mono">cdn</td><td><span class="badge">pausad</span></td><td class="font-mono text-muted">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="komponenter" class="space-y-4">
+    <h2 class="section-title">knappar</h2>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary">Spara</button>
+      <button type="button" class="btn">Avbryt</button>
+      <button type="button" class="btn btn-danger">Ta bort</button>
+      <button type="button" class="btn" disabled>Inaktiv</button>
+    </div>
+    <h2 class="section-title">text</h2>
+    <h1>Rubrik ett</h1><h2>Rubrik två</h2>
+    <p>Brödtext i sans-serif med en <a href="#komponenter">länk i accentfärg</a>. Metadata skrivs i <span class="font-mono text-muted">monospace · dämpad</span>.</p>
+    <h2 class="section-title">färger</h2>
+    <div class="grid grid-cols-3 gap-2 font-mono text-xs sm:grid-cols-5">
+      <div><div class="h-12 rounded-md border border-line bg-bg"></div>bg</div>
+      <div><div class="h-12 rounded-md border border-line bg-surface"></div>surface</div>
+      <div><div class="h-12 rounded-md bg-fg"></div>fg</div>
+      <div><div class="h-12 rounded-md bg-muted"></div>muted</div>
+      <div><div class="h-12 rounded-md bg-line"></div>line</div>
+      <div><div class="h-12 rounded-md bg-accent"></div>accent</div>
+      <div><div class="h-12 rounded-md bg-ok"></div>ok</div>
+      <div><div class="h-12 rounded-md bg-info"></div>info</div>
+      <div><div class="h-12 rounded-md bg-warn"></div>warn</div>
+      <div><div class="h-12 rounded-md bg-danger"></div>danger</div>
+    </div>
+  </section>
+  <section id="formular" class="space-y-4">
+    <h2 class="section-title">formulär</h2>
+    <form class="card space-y-3" onsubmit="event.preventDefault()">
+      <div><label class="label" for="n">servernamn</label><input class="input" id="n" placeholder="t.ex. tellus"></div>
+      <div><label class="label" for="i">intervall</label><select class="input" id="i"><option>30 sekunder</option><option>1 minut</option></select></div>
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="accent-accent" checked> Skicka larm</label>
+      <button class="btn btn-primary">Lägg till</button>
+    </form>
+  </section>
+</main>
+<script>
+const r=document.documentElement;
+document.getElementById('theme').onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light'};
+</script>
+</body>
+</html>

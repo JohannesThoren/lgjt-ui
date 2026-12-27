@@ -1,0 +1,103 @@
+/* lgjt design base — Tailwind CSS v4
+   Användning:  @import "tailwindcss";  @import "./lgjt.css";
+   Mörkt är standard. Ljust läge: <html data-theme="light">. */
+
+/* dark är standard; data-theme="light" ger ljust läge */
+@custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
+
+/* ---------- Färger (ljust / mörkt) ---------- */
+:root {
+  color-scheme: dark;
+  --lg-bg:      light-dark(#fbfdfb, #050d09);
+  --lg-surface: light-dark(#ffffff, #0a1710);
+  --lg-line:    light-dark(#d8e2da, #1a3125);
+  --lg-control: light-dark(#728579, #4d7a61);
+  --lg-fg:      light-dark(#0d1a12, #e4f2e9);
+  --lg-muted:   light-dark(#556b5d, #8cab99);
+  --lg-accent:  light-dark(#007a43, #22f08c);
+  --lg-on-fill: light-dark(#ffffff, #03110a);
+  --lg-ok:      light-dark(#007a43, #22f08c);
+  --lg-info:    light-dark(#005fd1, #38bdff);
+  --lg-warn:    light-dark(#945500, #ffc524);
+  --lg-danger:  light-dark(#cf0f23, #ff5a5f);
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--lg-bg);
+  --color-surface: var(--lg-surface);
+  --color-line: var(--lg-line);
+  --color-control: var(--lg-control);
+  --color-fg: var(--lg-fg);
+  --color-muted: var(--lg-muted);
+  --color-accent: var(--lg-accent);
+  --color-on-fill: var(--lg-on-fill);
+  --color-ok: var(--lg-ok);
+  --color-info: var(--lg-info);
+  --color-warn: var(--lg-warn);
+  --color-danger: var(--lg-danger);
+}
+
+/* ---------- Typsnitt och form ---------- */
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --spacing: 4px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+}
+
+/* ---------- Grund ---------- */
+@layer base {
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-mono font-bold; }
+  h1 { @apply text-2xl; }
+  h2 { @apply text-lg; }
+  a { @apply text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+/* ---------- Komponenter ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 rounded-md border border-control
+      bg-surface text-fg font-mono text-sm no-underline cursor-pointer
+      hover:border-fg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply bg-accent border-accent text-on-fill hover:border-accent hover:brightness-110; }
+  .btn-danger  { @apply text-danger border-danger hover:border-danger hover:bg-danger/10; }
+
+  .input {
+    @apply h-9 w-full px-3 rounded-md border border-control bg-surface text-sm text-fg
+      placeholder:text-muted disabled:opacity-50;
+  }
+  .label { @apply block mb-1 font-mono text-xs text-muted; }
+
+  .card { @apply rounded-lg border border-line bg-surface p-4; }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-current
+      font-mono text-xs text-muted;
+  }
+  .badge-ok     { @apply text-ok; }
+  .badge-info   { @apply text-info; }
+  .badge-warn   { @apply text-warn; }
+  .badge-danger { @apply text-danger; }
+
+  .table { @apply w-full border-collapse text-sm; }
+  .table th { @apply text-left font-mono font-normal text-xs text-muted border-b border-line px-3 py-2; }
+  .table td { @apply border-b border-line px-3 py-2; }
+
+  .table tr:last-child td { @apply border-b-0; }
+
+  .nav { @apply flex flex-wrap items-center gap-4 border-b border-line px-6 py-4 font-mono text-sm; }
+  .nav a { @apply text-muted no-underline hover:text-fg; }
+  .nav a[aria-current="page"] { @apply text-accent; }
+
+  /* "# rubrik ------" som på lgjt.xyz */
+  .section-title { @apply flex items-center gap-2 font-mono font-bold text-sm; }
+  .section-title::before { content: "#"; @apply text-muted font-normal; }
+  .section-title::after  { content: ""; @apply flex-1 border-t border-dashed border-line; }
+}
