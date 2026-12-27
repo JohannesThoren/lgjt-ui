@@ -1,11 +1,11 @@
 {
   "name": "lgjt-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "style": "lgjt.css",
-  "exports": { ".": "./lgjt.css" },
-  "scripts": {
-    "build": "tailwindcss -i examples/app.css -o examples/out.css --minify && python3 build.py"
+  "exports": {
+    ".": "./lgjt.css",
+    "./tailwind": "./tailwind.css"
   },
-  "devDependencies": { "@tailwindcss/cli": "^4.3.5", "tailwindcss": "^4.3.5" }
+  "files": ["lgjt.css", "core.css", "utilities.css", "tailwind.css"]
 }

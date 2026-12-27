@@ -1,12 +1,20 @@
 # lgjt-ui
 
-Designgrund för mina projekt: ett tema för Tailwind CSS v4 i samma stil som lgjt.xyz.
+Designgrund för mina projekt, i samma stil som lgjt.xyz. Ren CSS, Tailwind är frivilligt.
 
-## Användning
+## Utan Tailwind
+
+Lägg `lgjt.css`, `core.css` och `utilities.css` i samma mapp:
+
+```html
+<link rel="stylesheet" href="lgjt.css">
+```
+
+## Med Tailwind v4
 
 ```css
 @import "tailwindcss";
-@import "./lgjt.css";
+@import "lgjt-ui/tailwind";
 ```
 
 Mörkt läge är standard. Ljust läge: `<html data-theme="light">`.
@@ -16,9 +24,4 @@ Komponenter: `btn` (`btn-primary`, `btn-danger`), `input`, `label`, `card`,
 
 ## Exempel
 
-Öppna `examples/index.html` i en webbläsare. Bygg om efter ändringar:
-
-```sh
-npm install
-npm run build
-```
+Öppna `examples/index.html` i en webbläsare. Inget byggsteg behövs.
