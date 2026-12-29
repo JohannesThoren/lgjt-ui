@@ -39,6 +39,9 @@ Lägg `lgjt.css`, `core.css` och `utilities.css` i samma mapp:
 
 Mörkt läge är standard. Ljust läge: `<html data-theme="light">`.
 
+Accenten är grön som standard. Neutral: `<html data-accent="neutral">`. Går att
+kombinera med temat.
+
 Komponenter: `btn` (`btn-primary`, `btn-danger`), `input`, `label`, `card`,
 `badge` (`badge-ok`, `-info`, `-warn`, `-danger`), `table`, `nav`, `section-title`,
 `section-head`, `btn-sm`, `btn-ghost`, `input-lg`, `kbd`, `card-link`, `brand`, `dialog`.

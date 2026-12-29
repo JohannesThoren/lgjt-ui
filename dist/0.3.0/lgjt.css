@@ -31,6 +31,12 @@
   --lg-warn: light-dark(#945500, #ffc524);
   --lg-danger: light-dark(#cf0f23, #ff5a5f);
 }
+[data-accent=neutral] {
+  --lg-accent: light-dark(#1f2623, #e6ebe8);
+}
+[data-accent=green] {
+  --lg-accent: light-dark(#007a43, #22f08c);
+}
 [data-theme=light] {
   color-scheme: light;
 }

@@ -13,6 +13,7 @@
   <span class="brand">lgjt<span>.</span>ui</span>
   <a href="#oversikt" aria-current="page">/översikt</a><a href="#komponenter">/komponenter</a><a href="#formular">/formulär</a>
   <button id="theme" type="button" class="btn ml-auto">byt tema</button>
+  <button id="accent" type="button" class="btn">byt accent</button>
 </nav>
 <main class="mx-auto max-w-3xl space-y-10 px-4 py-8">
   <section id="oversikt" class="space-y-4">
@@ -84,6 +85,7 @@
 <script>
 const r=document.documentElement;
 document.getElementById('theme').onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light'};
+document.getElementById('accent').onclick=()=>{r.dataset.accent=r.dataset.accent==='neutral'?'green':'neutral'};
 </script>
 </body>
 </html>
