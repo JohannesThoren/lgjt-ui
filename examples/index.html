@@ -10,7 +10,7 @@
 </head>
 <body>
 <nav class="nav">
-  <strong class="text-fg">lgjt<span class="text-accent">.</span>ui</strong>
+  <span class="brand">lgjt<span>.</span>ui</span>
   <a href="#oversikt" aria-current="page">/översikt</a><a href="#komponenter">/komponenter</a><a href="#formular">/formulär</a>
   <button id="theme" type="button" class="btn ml-auto">byt tema</button>
 </nav>
@@ -43,6 +43,17 @@
       <button type="button" class="btn btn-danger">Ta bort</button>
       <button type="button" class="btn" disabled>Inaktiv</button>
     </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" class="btn btn-sm">Liten</button>
+      <button type="button" class="btn btn-ghost">Diskret</button>
+      <button type="button" class="btn btn-ghost btn-danger btn-sm">✕ Ta bort</button>
+      <button type="button" class="btn" hidden>Syns inte</button>
+      <span class="kbd">/</span>
+      <button type="button" class="btn" onclick="demo.showModal()">Öppna dialog</button>
+    </div>
+    <input class="input input-lg" placeholder="stort fält, t.ex. sök…" aria-label="Sök">
+    <a class="card card-link" href="#komponenter">Klickbart kort</a>
+    <dialog class="dialog" id="demo"><form method="dialog"><h2 class="section-title">dialog</h2><div class="dialog-actions"><button class="btn">Stäng</button></div></form></dialog>
     <h2 class="section-title">text</h2>
     <h1>Rubrik ett</h1><h2>Rubrik två</h2>
     <p>Brödtext i sans-serif med en <a href="#komponenter">länk i accentfärg</a>. Metadata skrivs i <span class="font-mono text-muted">monospace · dämpad</span>.</p>

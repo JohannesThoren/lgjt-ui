@@ -12,6 +12,16 @@ Ljust:
 
 ![Exempeldashboard i ljust läge](docs/light.png)
 
+## En enda fil
+
+`dist/<version>/lgjt.min.css` innehåller allt. Lägg upp mappen på din CDN och länka in den:
+
+```html
+<link rel="stylesheet" href="https://cdn.lgjt.xyz/lgjt-ui/0.3.0/lgjt.min.css">
+```
+
+Bygg om med `npm run build` och höj versionen i `package.json` vid ändringar.
+
 ## Utan Tailwind
 
 Lägg `lgjt.css`, `core.css` och `utilities.css` i samma mapp:
@@ -30,7 +40,8 @@ Lägg `lgjt.css`, `core.css` och `utilities.css` i samma mapp:
 Mörkt läge är standard. Ljust läge: `<html data-theme="light">`.
 
 Komponenter: `btn` (`btn-primary`, `btn-danger`), `input`, `label`, `card`,
-`badge` (`badge-ok`, `-info`, `-warn`, `-danger`), `table`, `nav`, `section-title`.
+`badge` (`badge-ok`, `-info`, `-warn`, `-danger`), `table`, `nav`, `section-title`,
+`section-head`, `btn-sm`, `btn-ghost`, `input-lg`, `kbd`, `card-link`, `brand`, `dialog`.
 
 ## Komponenter
 
@@ -91,6 +102,27 @@ Para alltid färgen med text eller ikon.
 <h2 class="section-title">tjänster</h2>
 ```
 
+### Dialog
+
+```html
+<dialog class="dialog">
+  <form method="dialog">
+    <h2 class="section-title">ta bort</h2>
+    <div class="dialog-actions">
+      <button class="btn">Avbryt</button>
+      <button class="btn btn-danger" value="ja">Ta bort</button>
+    </div>
+  </form>
+</dialog>
+```
+
 ## Exempel
 
 Öppna `examples/index.html` i en webbläsare. Inget byggsteg behövs.
+
+## Licens
+
+Copyright (c) 2026 Johannes Thorén. All rights reserved.
+
+Licensed under the [LGJT License v1.1](LICENSE). Free for non-commercial use by
+individuals, schools and non-profits. Anything else requires written permission: johannes@lgjt.xyz
