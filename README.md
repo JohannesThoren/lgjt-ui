@@ -4,13 +4,41 @@ Designgrund för mina projekt, i samma stil som lgjt.xyz. Ren CSS, Tailwind är 
 
 ## Så ser det ut
 
-Mörkt (standard):
+### Mörkt, grön (standard)
 
-![Exempeldashboard i mörkt läge](docs/dark.png)
+![Mörkt, grön (standard)](docs/dark.png)
 
-Ljust:
+### Ljust, grön
 
-![Exempeldashboard i ljust läge](docs/light.png)
+![Ljust, grön](docs/light.png)
+
+### Mörkt, neutral
+
+![Mörkt, neutral](docs/dark-neutral.png)
+
+### Ljust, neutral
+
+![Ljust, neutral](docs/light-neutral.png)
+
+### Komponenter
+
+![Komponenter](docs/komponenter.png)
+
+### Komponenter, neutral
+
+![Komponenter, neutral](docs/komponenter-neutral.png)
+
+### Formulär
+
+![Formulär](docs/formular.png)
+
+### Formulär, neutral
+
+![Formulär, neutral](docs/formular-neutral.png)
+
+### Dialog
+
+![Dialog](docs/dialog.png)
 
 ## En enda fil
 
